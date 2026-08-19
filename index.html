@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8f2" />
+  <title>研途 · 考研学习工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">研</div>
+        <div>
+          <h1>研途</h1>
+          <p>考研学习工作台</p>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="关闭菜单">×</button>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-top">
+          <span>距离初试</span>
+          <span class="live-dot">全力备考中</span>
+        </div>
+        <div class="countdown"><strong id="countdownDays">--</strong><span>天</span></div>
+        <div class="countdown-track"><i id="countdownProgress"></i></div>
+        <button class="text-button" id="editExamDate">设置考试日期 →</button>
+      </div>
+
+      <nav class="nav-list" aria-label="主要导航">
+        <button class="nav-item active" data-page="plan"><span class="nav-icon">✓</span><span>每日计划</span><i></i></button>
+        <button class="nav-item" data-page="review"><span class="nav-icon">↗</span><span>内容复盘</span><i></i></button>
+        <button class="nav-item" data-page="memo"><span class="nav-icon">✎</span><span>备忘录</span><i></i></button>
+        <button class="nav-item" data-page="english"><span class="nav-icon">Aa</span><span>英语学习</span><i></i></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="focus-quote">
+          <span>今日寄语</span>
+          <p>慢慢来，比较快。<br>今天也只管向前一步。</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">K</div>
+          <div><strong>考研人</strong><small>目标：一战上岸</small></div>
+          <button class="icon-button" id="resetData" title="重置本地数据">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-mask" id="sidebarMask"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="打开菜单">☰</button>
+        <div class="date-block">
+          <span id="todayWeek">星期四</span>
+          <strong id="todayDate">2026年8月20日</strong>
+        </div>
+        <div class="top-actions">
+          <button class="streak-pill" title="连续完成全部计划的天数"><span>🔥</span> 连续 <strong id="streakDays">0</strong> 天</button>
+          <button class="icon-button" id="themeToggle" aria-label="切换深色模式">☾</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-plan">
+        <div class="hero-row">
+          <div>
+            <p class="eyebrow">DAILY ROUTINE</p>
+            <h2><span id="greeting">下午好</span>，今天也要稳稳向前。</h2>
+            <p class="subtext">完成比完美更重要。一次只专注于眼前的一件事。</p>
+          </div>
+          <button class="primary-button" id="addTaskTop"><span>＋</span> 新增任务</button>
+        </div>
+
+        <div class="date-strip-wrap">
+          <button class="date-arrow" id="datePrev">‹</button>
+          <div class="date-strip" id="dateStrip"></div>
+          <button class="date-arrow" id="dateNext">›</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel task-panel">
+            <div class="panel-head">
+              <div><h3>今日计划</h3><p id="taskSummary">共 6 项任务</p></div>
+              <div class="filter-tabs">
+                <button class="active" data-filter="all">全部</button>
+                <button data-filter="todo">待完成</button>
+                <button data-filter="done">已完成</button>
+              </div>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            <button class="add-inline" id="addTaskInline">＋ 添加一项今日任务</button>
+          </section>
+
+          <aside class="dashboard-aside">
+            <section class="panel progress-panel">
+              <div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><span>今日进度</span></div></div>
+              <div class="progress-copy">
+                <span class="mini-label">COMPLETION</span>
+                <h3 id="progressTitle">开始今天的学习吧</h3>
+                <p id="progressDetail">0 / 6 项已完成</p>
+              </div>
+            </section>
+
+            <section class="panel subject-panel">
+              <div class="panel-head"><div><h3>科目分配</h3><p>今日预计投入</p></div><span class="total-hours" id="totalHours">8.5h</span></div>
+              <div id="subjectBars"></div>
+            </section>
+
+            <section class="panel mini-memo-panel">
+              <div class="panel-head"><div><h3>随手记</h3><p>记下此刻，稍后整理</p></div><button class="text-button" data-jump="memo">查看全部</button></div>
+              <textarea id="quickMemo" placeholder="例如：晚上复习二叉树的遍历……" maxlength="160"></textarea>
+              <div class="save-hint" id="memoSaveHint">输入内容后自动保存</div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-review">
+        <div class="hero-row">
+          <div><p class="eyebrow">DAILY REVIEW</p><h2>把今天的努力，沉淀成明天的底气。</h2><p class="subtext">复盘不是责备，是为了找到更适合自己的节奏。</p></div>
+          <button class="secondary-button" id="copyReview">复制今日复盘</button>
+        </div>
+        <div class="review-layout">
+          <section class="panel review-main">
+            <div class="panel-head"><div><h3>今日状态</h3><p>轻点一个最接近的感受</p></div><span class="review-date-label"></span></div>
+            <div class="mood-row" id="moodRow">
+              <button data-mood="低迷"><span>😮‍💨</span>低迷</button><button data-mood="普通"><span>😐</span>普通</button><button data-mood="不错"><span>🙂</span>不错</button><button data-mood="高效"><span>🔥</span>高效</button>
+            </div>
+            <label class="field-label">今天完成得最好的一件事</label>
+            <textarea class="review-field" data-field="win" placeholder="哪怕是一件小事，也值得记录……"></textarea>
+            <label class="field-label">今天卡住我的问题</label>
+            <textarea class="review-field" data-field="block" placeholder="知识点、时间安排或状态问题……"></textarea>
+            <label class="field-label">明天最重要的一件事</label>
+            <textarea class="review-field" data-field="tomorrow" placeholder="只写一件最重要的事……"></textarea>
+            <div class="review-save-row"><span id="reviewSaveStatus">内容会自动保存在本机</span><button class="primary-button" id="saveReview">保存今日复盘</button></div>
+          </section>
+          <aside class="review-side">
+            <section class="panel score-card"><span class="mini-label">TODAY'S SCORE</span><h3>今日学习评分</h3><div class="score-number"><strong id="scoreValue">7</strong><span>/ 10</span></div><input id="scoreSlider" type="range" min="1" max="10" value="7"><div class="range-labels"><span>需要调整</span><span>状态极佳</span></div></section>
+            <section class="panel knowledge-card"><div class="panel-head"><div><h3>知识点掌握</h3><p>拖动标记今日自评</p></div></div><div id="knowledgeSliders"></div></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-memo">
+        <div class="hero-row">
+          <div><p class="eyebrow">QUICK NOTES</p><h2>别让一闪而过的念头溜走。</h2><p class="subtext">知识点、待办、灵感和提醒，都可以暂存在这里。</p></div>
+          <button class="primary-button" id="addMemo"><span>＋</span> 新建便签</button>
+        </div>
+        <div class="memo-toolbar"><div class="search-box">⌕ <input id="memoSearch" placeholder="搜索便签内容"></div><div class="memo-filters"><button class="active" data-memo-filter="all">全部</button><button data-memo-filter="学习">学习</button><button data-memo-filter="提醒">提醒</button><button data-memo-filter="灵感">灵感</button></div></div>
+        <div class="memo-grid" id="memoGrid"></div>
+      </section>
+
+      <section class="page" id="page-english">
+        <div class="hero-row">
+          <div><p class="eyebrow">ENGLISH CORNER</p><h2>每天 1.5 小时，把英语变成长期复利。</h2><p class="subtext">背词、阅读、复习错词，稳定输入比偶尔爆发更重要。</p></div>
+          <button class="primary-button" id="timerToggle"><span>▶</span> 开始专注</button>
+        </div>
+        <div class="english-grid">
+          <section class="panel timer-card">
+            <div class="timer-top"><div><span class="mini-label">FOCUS TIMER</span><h3>今日英语专注</h3></div><button class="icon-button" id="timerReset" title="重置计时">↻</button></div>
+            <div class="big-timer" id="bigTimer">01:30:00</div>
+            <div class="timer-track"><i id="timerProgress"></i></div>
+            <div class="timer-presets"><button data-minutes="30">30 min</button><button data-minutes="60">60 min</button><button class="active" data-minutes="90">90 min</button></div>
+          </section>
+          <section class="panel english-stat"><span class="stat-icon green">Aa</span><div><small>今日词汇目标</small><strong><span id="wordsLearned">0</span> / 100</strong></div><button class="stepper" id="addWords">＋10</button></section>
+          <section class="panel english-stat"><span class="stat-icon amber">↗</span><div><small>连续学习</small><strong><span id="englishStreak">0</span> 天</strong></div><span class="trend">保持住</span></section>
+          <section class="panel wordbook-card">
+            <div class="panel-head"><div><h3>今日生词本</h3><p>记录阅读中遇到的生词</p></div><span id="wordCount">0 个词</span></div>
+            <form id="wordForm" class="word-form"><input id="wordInput" placeholder="English word" required><input id="meaningInput" placeholder="中文释义" required><button>添加</button></form>
+            <div class="word-list" id="wordList"></div>
+          </section>
+          <section class="panel reading-card">
+            <div class="panel-head"><div><h3>英语学习清单</h3><p>建议按顺序完成</p></div></div>
+            <label><input type="checkbox" data-english-check="words"><span><strong>核心词汇复习</strong><small>建议 45 分钟</small></span></label>
+            <label><input type="checkbox" data-english-check="reading"><span><strong>真题阅读精读</strong><small>建议 30 分钟</small></span></label>
+            <label><input type="checkbox" data-english-check="review"><span><strong>错词回顾</strong><small>建议 15 分钟</small></span></label>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="taskModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="taskModal"></div>
+    <div class="modal-card">
+      <div class="modal-head"><div><span class="mini-label">NEW TASK</span><h3>添加学习任务</h3></div><button class="icon-button" data-close-modal="taskModal">×</button></div>
+      <form id="taskForm">
+        <label>任务名称<input id="taskTitle" placeholder="例如：复习数据结构错题" required maxlength="40"></label>
+        <div class="form-row"><label>所属科目<select id="taskSubject"><option>408计算机</option><option>数学二</option><option>英语</option><option>政治</option><option>机动学习</option><option>其他</option></select></label><label>预计时长<select id="taskDuration"><option value="0.5">0.5 小时</option><option value="1">1 小时</option><option value="1.5">1.5 小时</option><option value="2" selected>2 小时</option><option value="3">3 小时</option></select></label></div>
+        <div class="form-row"><label>时间段<select id="taskPeriod"><option>上午</option><option>下午</option><option>晚上</option><option>机动</option></select></label><label>优先级<select id="taskPriority"><option value="normal">普通</option><option value="high">重要</option></select></label></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="taskModal">取消</button><button class="primary-button" type="submit">添加任务</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="memoModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="memoModal"></div>
+    <div class="modal-card small-modal">
+      <div class="modal-head"><div><span class="mini-label">NEW NOTE</span><h3>新建便签</h3></div><button class="icon-button" data-close-modal="memoModal">×</button></div>
+      <form id="memoForm"><label>便签内容<textarea id="memoContent" placeholder="记下一件事……" required maxlength="300"></textarea></label><label>分类<select id="memoCategory"><option>学习</option><option>提醒</option><option>灵感</option></select></label><div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="memoModal">取消</button><button class="primary-button">保存便签</button></div></form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
